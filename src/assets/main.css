@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+/* ---------- Brand tokens ---------- */
+@theme {
+  --color-brand-red: #e11d2e;
+  --color-brand-orange: #ff7a1a;
+  --color-ink: #0b0b0c;
+  --color-panel: #141416; /* card surface, one step above ink */
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* ---------- Design language taken from the hero ----------
+   Dark ink canvas, red-to-orange light, Space Grotesk headings. */
+@layer base {
+  :root {
+    --header-h: 4.25rem; /* height of the fixed NavBar (h-17) */
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-orange);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background-color: var(--color-brand-red);
+    color: var(--color-white);
+  }
+}
+
+@layer components {
+  /* The two button styles from the hero */
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-block rounded-lg px-8 py-3 text-center font-semibold text-white transition;
+  }
+  .btn-primary {
+    @apply bg-brand-red shadow-lg shadow-brand-red/30 hover:-translate-y-0.5 hover:brightness-110;
+  }
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-50 hover:translate-y-0 hover:brightness-100;
+  }
+  .btn-secondary {
+    @apply border border-white/30 hover:border-white hover:bg-white/10;
+  }
+
+  /* Panel for cards, forms and lists. Opaque on purpose: the background
+     light passes behind it instead of showing through the text. */
+  .surface {
+    @apply rounded-xl border border-white/10 bg-panel;
+  }
+  .surface-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-brand-red/60 hover:shadow-xl hover:shadow-brand-red/20;
+  }
+
+  .text-gradient {
+    @apply bg-linear-to-r from-brand-red to-brand-orange bg-clip-text text-transparent;
+  }
+
+  /* Form inputs */
+  .field {
+    @apply w-full rounded-lg border border-white/15 bg-white/5 p-3 text-white transition outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-red/40;
+  }
+}
+
+/* ---------- Scroll reveal (v-reveal directive + RevealSection) ---------- */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal='up'] {
+  transform: translateY(32px);
+}
+[data-reveal='down'] {
+  transform: translateY(-32px);
+}
+[data-reveal='left'] {
+  transform: translateX(-40px);
+}
+[data-reveal='right'] {
+  transform: translateX(40px);
+}
+[data-reveal='zoom'] {
+  transform: scale(0.92);
+}
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Page transition (App.vue) and filter fade (ServicesView) ---------- */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

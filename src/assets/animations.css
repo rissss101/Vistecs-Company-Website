@@ -1,0 +1,76 @@
+/* ---------- Scroll reveal (used by the v-reveal directive) ---------- */
+
+/* Hidden until the directive adds the data-revealed attribute */
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+/* Shared settings for every direction.
+   "backwards" keeps the element hidden during any delay, and lets normal
+   styles (like card hover effects) work again once the animation ends. */
+[data-reveal][data-revealed] {
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
+  animation-fill-mode: backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+  animation-name: reveal-up; /* default direction */
+}
+
+[data-reveal='down'][data-revealed]  { animation-name: reveal-down; }
+[data-reveal='left'][data-revealed]  { animation-name: reveal-left; }
+[data-reveal='right'][data-revealed] { animation-name: reveal-right; }
+[data-reveal='zoom'][data-revealed]  { animation-name: reveal-zoom; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-down {
+  from { opacity: 0; transform: translateY(-48px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-64px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes reveal-right {
+  from { opacity: 0; transform: translateX(64px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes reveal-zoom {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- <Transition> classes ---------- */
+/* <Transition name="page"> and <Transition name="fade"> look for these classes */
+
+.page-enter-active,
+.page-leave-active,
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.page-enter-from,
+.page-leave-to,
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ---------- Respect users who turn off animations in their device settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+  }
+  [data-reveal][data-revealed] {
+    animation: none;
+  }
+  .page-enter-active,
+  .page-leave-active,
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: none;
+  }
+}
