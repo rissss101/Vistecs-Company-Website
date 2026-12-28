@@ -9,7 +9,13 @@ const router = createRouter({
     { path: '/about', name: 'about', component: () => import('../views/AboutView.vue') },
     { path: '/contact', name: 'contact', component: () => import('../views/ContactView.vue') },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  // New page: start at the top. Link to a #section: scroll to it, below the fixed header.
+  // Back/forward: return to where the visitor was.
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 96, behavior: 'smooth' }
+    return { top: 0 }
+  },
 })
 
 export default router

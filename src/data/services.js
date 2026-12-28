@@ -1,204 +1,190 @@
-// Services and solutions, taken from VISTECS-PROFILE.pdf.
+// Services and solutions, based on VISTECS-PROFILE.pdf.
 //
-//   icon:     a name from components/AppIcon.vue (an emoji also works)
-//   summary:  short line for the Home page
-//   details:  longer text shown under "Read more" on the Services page
+//   icon:   a name from components/AppIcon.vue
+//   image:  a photo in /public/images/ (a placeholder shows until the file is added)
+//   imagePosition: optional, which part of the photo stays in view when cropped
+//   accent: a colour taken from the photo; tints the glass boxes and icons drawn over it
 
 import { contact } from './company'
 
-// ---------- The profile's "Support" section ----------
+// ---------- IT support services (the profile's "Support" section) ----------
 export const supportIntro =
-  'Comprehensive computer technical support services: people-oriented service with a full range of technical support.'
+  'Comprehensive, people-oriented technical support. From now on, your IT concerns are Vistecs business.'
 
 export const services = [
   {
     id: 1,
     icon: 'support',
+    image: '/images/service-managed-support.jpg',
+    accent: '#c8693a', // sunset over the rails
+    imagePosition: 'center top', // keeps the sunset sky above the rails in frame
     title: 'IT Managed Services & Support',
     summary: 'Monitoring and maintenance that minimises downtime and improves your efficiency.',
     description:
-      'Monitoring and maintenance that minimises downtime and improves the efficiency of our clients’ business.',
-    features: [
-      'Onsite and remote IT support for offices in the Klang Valley',
-      'System monitoring and maintenance',
-      'Systems auditing',
-      'Disaster recovery solutions and business continuity',
-      'Design and deployment of IT solutions for offices',
-      'Hardware and software procurement',
-      'Business data backup and storage solutions',
-    ],
+      'End-to-end IT support for offices across the Klang Valley, delivered onsite or remotely. We monitor, maintain and audit your systems, plan for disaster recovery, and handle hardware and software procurement, so your team stays productive with minimal downtime.',
   },
   {
     id: 2,
     icon: 'network',
+    image: '/images/service-network-management.jpg',
+    accent: '#c98a3e', // amber light trails
     title: 'Network Management',
     summary: 'Proactive and predictive monitoring that protects your business in real time.',
     description:
-      'Protect your business in real time with our proactive and predictive monitoring solutions, which alert you to any abnormal or malicious activity.',
-    features: [
-      'Infrastructure management',
-      'Network monitoring and maintenance',
-      'Wi-Fi solutions',
-      'Network scoping, design, installation, configuration and troubleshooting',
-      'Switches, routers and load balancers',
-      'Structured cabling and fibre optic solutions',
-      'Server rack design and deployment',
-    ],
+      'Proactive, predictive monitoring that protects your business in real time and alerts you to abnormal or malicious activity. From scoping and design to installation and troubleshooting, we look after your switches, routers, Wi-Fi and structured cabling.',
   },
   {
     id: 3,
     icon: 'cloud',
+    image: '/images/service-cloud.jpg',
+    imagePosition: '32% center', // keeps the dandelions in frame on tall cards
+    accent: '#e0a86a', // golden dandelion light
     title: 'Cloud Solutions',
     summary: 'Secure access to your data, email and applications, with room to scale.',
     description:
-      'Secure data and email access, secure application access, and enhanced business scalability and flexibility, all within a robust cloud strategy.',
-    features: [
-      'Cloud computing and hybrid infrastructure',
-      'Data centre relocation',
-      'Private and public cloud',
-    ],
-    details: [
-      'Cloud computing is the delivery of computing services, including servers, storage, databases, networking, software, analytics and intelligence, over the internet (“the cloud”) to offer faster innovation, flexible resources and economies of scale.',
-      'Cloud services help you lower your operating costs, run your infrastructure more efficiently and scale as your business needs change.',
-    ],
+      'A robust cloud strategy that gives your team secure access to data, email and applications. We help you lower operating costs, run your infrastructure more efficiently and scale with confidence as your business grows.',
   },
   {
     id: 4,
     icon: 'shield',
+    image: '/images/service-security.jpg',
+    imagePosition: '74% center', // keeps the owl in frame on tall cards
+    accent: '#b08a6e', // the owl's feathers
     title: 'Security Solutions',
     summary: 'Tailored IT security against cyber attacks and data breaches.',
     description:
-      'Tailored IT security that safeguards your business, minimises cyber attacks and data breaches, exposes hidden risks in your networks, stops unknown threats, and identifies and isolates compromised systems.',
-    features: [
-      'Ransomware protection',
-      'Endpoint management and solutions',
-      'Intrusion prevention and data leak prevention',
-      'Network security and advanced threat protection',
-      'Email security',
-      'Website security with defence in depth',
-      'Training and enforcement',
-      'Vulnerability assessment and penetration testing',
-    ],
+      'Tailored protection that minimises cyber attacks and data breaches. We expose hidden risks in your network, stop unknown threats and isolate compromised systems, backed by vulnerability assessments, penetration testing and staff training.',
   },
 ]
 
-// ---------- The profile's "IT Solutions" section ----------
+// ---------- IT solutions (the profile's "IT Solutions" section), in 4 categories ----------
 export const solutionsIntro =
-  'The latest in technology innovation and lessons learnt from extensive market research and project experience. Research, opinion, thought leadership and cutting-edge insight, compiled by our world-class consultants to help guide your decision making.'
+  'The latest in technology innovation and lessons learnt from extensive market research and project experience, compiled by our consultants to help guide your decisions.'
 
-export const categories = ['All', 'Network', 'Security', 'Cloud & Data']
-
-export const solutions = [
+export const solutionCategories = [
   {
-    id: 1,
-    icon: 'cable',
-    category: 'Network',
-    title: 'Network Wiring Engineering',
-    description:
-      'A high-quality, stable network keeps SMEs running smoothly. Our one-stop cabling solution creates a stable, beautiful and neat network.',
-    features: [
-      'Computer network and cabling engineering',
-      'Patch panel installation for cabinets',
-      'Cross-floor and cross-unit cabling works',
-      'Testing, resetting and maintenance of existing networks',
-    ],
-    details: [
-      'With years of cabling engineering, our team designs and arranges network locations, organises and labels data cables, and plans the cable routes through ceilings, floors and pipe spaces. Experienced engineers handle the rest, using high-quality cables and accessories.',
-      'Over the years we have provided wiring services for small and medium-sized enterprise offices, including offices spread across floors.',
-    ],
-  },
-  {
-    id: 2,
-    icon: 'wifi',
-    category: 'Network',
-    title: 'Wireless Network',
-    description:
-      'As more enterprise systems move to the cloud, wireless networks play a vital role in keeping them running smoothly, securely, quickly and reliably.',
-    features: [
-      'Indoor and outdoor wireless devices for better Wi-Fi, with fast and secure access anywhere',
-      'Point-to-point wireless links between locations, such as headquarters and branch offices',
-      'Wireless security: advanced encryption, secure authentication and rogue access point detection',
+    id: 'cybersecurity',
+    icon: 'shield',
+    image: '/images/solution-cybersecurity.jpg',
+    accent: '#c08a4a', // sandstone of the fortress walls
+    title: 'Cybersecurity',
+    intro:
+      'An insecure network can lead to data leaks, network failures and hacking. Our layered protection safeguards your systems, networks, devices and data, an essential package for SMEs today.',
+    items: [
+      {
+        icon: 'shieldPulse',
+        title: 'Cybersecurity',
+        text: 'Continuous maintenance and monitoring of your network to reduce the risk of cyber attacks and prevent unauthorised exploitation of your systems.',
+      },
+      {
+        icon: 'wallFlame',
+        title: 'Firewall Protection',
+        text: 'Controls incoming and outgoing traffic against predetermined security rules, shielding your network from malicious or unnecessary traffic.',
+      },
+      {
+        icon: 'virus',
+        title: 'Antivirus System Protection',
+        text: 'Automatic protection for devices against viruses, malware and ransomware, flagging suspicious program behaviour as it happens.',
+      },
     ],
   },
   {
-    id: 3,
-    icon: 'key',
-    category: 'Network',
-    title: 'Virtual Private Network (VPN)',
-    description:
-      'A secure, encrypted tunnel between a device and the internet that protects your corporate network from snooping and interception.',
-    details: [
-      'Business data can be securely accessed anytime and anywhere, so your team can work remotely without obstruction.',
-      'The encrypted connection helps ensure that sensitive data is transmitted safely and prevents unauthorised people from eavesdropping on the traffic. VPN technology is widely used in corporate environments.',
+    id: 'network-engineering',
+    icon: 'network',
+    image: '/images/solution-network-engineering.jpg',
+    accent: '#77a544', // leaf green of the banyan
+    title: 'Network Engineering',
+    intro:
+      'A high-quality, stable network keeps your business running smoothly. Our engineers design, install and maintain wired and wireless networks that are fast, secure and neatly organised.',
+    items: [
+      {
+        icon: 'ethernet',
+        title: 'Network Wiring Engineering',
+        text: 'One-stop structured cabling: route planning through ceilings and floors, patch panel installation, cross-floor and cross-unit works, labelling, and testing of existing networks.',
+      },
+      {
+        icon: 'wifi',
+        title: 'Wireless Network',
+        text: 'Indoor and outdoor Wi-Fi with fast, secure access anywhere, and point-to-point links between headquarters and branch offices, protected by encryption and rogue access point detection.',
+      },
+      {
+        icon: 'tunnel',
+        title: 'Virtual Private Network (VPN)',
+        text: 'Encrypted connections that let your team reach business data securely from anywhere, protecting your corporate network from snooping and interception.',
+      },
     ],
   },
   {
-    id: 4,
-    icon: 'lock',
-    category: 'Security',
-    title: 'Cyber Security',
-    description:
-      'An insecure network can lead to data leaks, network failures and hacking. Cyber security maintains and monitors your network to prevent threats, and is indispensable for small and medium-sized enterprises today.',
-    details: [
-      'Cyber security is the application of technologies, processes and controls to protect systems, networks, programs, devices and data from cyber attacks. It aims to reduce the risk of cyber attacks and protect against the unauthorised exploitation of systems, networks and technologies.',
-    ],
-  },
-  {
-    id: 5,
-    icon: 'firewall',
-    category: 'Security',
-    title: 'Firewall Protection',
-    description:
-      'A firewall monitors and controls incoming and outgoing network traffic according to predetermined security rules.',
-    details: [
-      'Firewalls protect against inside and outside cyber attackers by shielding your computer or network from malicious or unnecessary traffic. They can also prevent malicious software from reaching a computer or network via the internet.',
-    ],
-  },
-  {
-    id: 6,
-    icon: 'bug',
-    category: 'Security',
-    title: 'Antivirus System Protection',
-    description:
-      'Antivirus and powerful automatic security software protect workstations and devices from viruses, malware and ransomware.',
-    details: [
-      'Antivirus software helps protect your computer against malware and cybercriminals. It looks at data, web pages, files, software and applications travelling over the network to your devices, searches for known threats and monitors the behaviour of all programs, flagging suspicious behaviour.',
-    ],
-  },
-  {
-    id: 7,
+    id: 'it-infrastructure',
     icon: 'server',
-    category: 'Cloud & Data',
-    title: 'Server Virtualization',
-    description:
-      'Virtualization helps businesses create IT infrastructure that is easy to manage and inexpensive, with greater flexibility and no dependence on a single piece of hardware.',
-    features: [
-      'Lower IT infrastructure costs and energy consumption',
-      'Central monitoring and management of multiple virtual hosts from one interface',
-      'Support for over 100 different operating systems, so old system versions are no longer a worry',
+    image: '/images/solution-it-infrastructure.jpg',
+    accent: '#d86a22', // burnt orange of the beams
+    title: 'IT Infrastructure',
+    intro:
+      'Reliable infrastructure that is easy to manage, cost-efficient and ready for the unexpected, so your operations keep running whatever happens.',
+    items: [
+      {
+        icon: 'layers',
+        title: 'Server Virtualization',
+        text: 'Run multiple virtual servers on shared hardware and manage them from one interface, cutting infrastructure and energy costs, with support for over 100 operating systems.',
+      },
+      {
+        icon: 'restore',
+        title: 'Data Recovery',
+        text: 'Your corporate data copied to a secondary location, so you can restore it efficiently after hardware damage, accidental deletion, virus infection, fire or flood.',
+      },
     ],
   },
   {
-    id: 8,
-    icon: 'backup',
-    category: 'Cloud & Data',
-    title: 'Backup Data Solution',
-    description:
-      'Data is an important asset. After hardware damage, accidental deletion, virus infection, fire or flood, our backup and recovery solutions let you efficiently restore your corporate data.',
-    details: [
-      'Data backup is the practice of copying data from a primary to a secondary location, to protect it in case of a disaster, accident or malicious action.',
-      'Data is the lifeblood of modern organisations, and losing it can cause massive damage and disrupt business operations. This is why backing up your data is critical for all businesses, large and small.',
+    id: 'cloud-infrastructure',
+    icon: 'cloud',
+    image: '/images/solution-cloud-infrastructure.jpg',
+    accent: '#a9b4bd', // silver of the fog
+    title: 'Cloud Infrastructure',
+    intro:
+      'Cloud computing delivers servers, storage, databases, networking and software over the internet, giving you faster innovation, flexible resources and economies of scale.',
+    items: [
+      {
+        icon: 'cloudServer',
+        title: 'Cloud Computing & Hybrid Infrastructure',
+        text: 'Combine on-premises systems with cloud services to run your infrastructure more efficiently and scale as your business needs change.',
+      },
+      {
+        icon: 'cloudLock',
+        title: 'Private & Public Cloud',
+        text: 'Secure access to your data, email and applications in the cloud model that suits your business: private, public, or a mix of both.',
+      },
+      {
+        icon: 'truck',
+        title: 'Data Centre Relocation',
+        text: 'Planned migration of your servers and systems to a new data centre or to the cloud, managed by our team from start to finish.',
+      },
     ],
   },
 ]
 
 // ---------- How we work: built from how the profile describes working with clients ----------
-// This one IS a sequence, so numbering the steps makes sense.
 export const processSteps = [
-  { title: 'Listen', text: 'We talk with you and listen to your needs and opinions.' },
-  { title: 'Plan', text: 'You compare IT support budget plans and choose the most suitable one.' },
-  { title: 'Deploy', text: 'Our experts design, install and configure your solution.' },
-  { title: 'Maintain', text: 'Monitoring and maintenance that keeps downtime to a minimum.' },
+  {
+    icon: 'chat',
+    title: 'Listen',
+    text: 'We talk with you and listen to your needs and opinions.',
+  },
+  {
+    icon: 'layers',
+    title: 'Plan',
+    text: 'You compare IT support budget plans and choose the most suitable one.',
+  },
+  {
+    icon: 'server',
+    title: 'Deploy',
+    text: 'Our experts design, install and configure your solution.',
+  },
+  {
+    icon: 'support',
+    title: 'Maintain',
+    text: 'Monitoring and maintenance that keeps downtime to a minimum.',
+  },
 ]
 
 // ---------- Common questions: answers come from the profile ----------
@@ -209,9 +195,9 @@ export const faqs = [
       'SMEs, Government, GLC and private sector organisations. We provide professional IT support services to all industries.',
   },
   {
-    question: 'Where is your onsite support available?',
+    question: 'Where are you located?',
     answer:
-      'We provide onsite and remote IT support for offices in the Klang Valley. Our headquarters is at Empire Tower in Subang Jaya, Selangor.',
+      'Our headquarters is at Empire Tower in Subang Jaya, Selangor, with branches in Perak and Pahang. We provide onsite and remote IT support for offices in the Klang Valley.',
   },
   {
     question: 'Can we choose a plan that fits our budget?',

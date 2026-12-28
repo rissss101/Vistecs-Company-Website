@@ -1,9 +1,8 @@
 <script setup>
 import { ref, reactive, computed } from 'vue'
-import AmbientBackground from '../components/AmbientBackground.vue'
 import AppIcon from '../components/AppIcon.vue'
 import HeroSection from '../components/HeroSection.vue'
-import { company, contact } from '../data/company'
+import { company, contact, offices } from '../data/company'
 import { processSteps } from '../data/services'
 
 // Address of our Node.js backend (the company-backend folder)
@@ -18,7 +17,7 @@ const sentName = ref('')
 
 const emailValid = computed(() => /^\S+@\S+\.\S+$/.test(form.email))
 const canSubmit = computed(
-  () => form.name.trim() && emailValid.value && form.message.trim() && status.value !== 'sending'
+  () => form.name.trim() && emailValid.value && form.message.trim() && status.value !== 'sending',
 )
 
 async function handleSubmit() {
@@ -57,6 +56,7 @@ async function handleSubmit() {
     status.value = 'error'
   }
 }
+const branches = offices.filter((office) => office.type === 'Branch').map((office) => office.state)
 </script>
 
 <template>
@@ -68,14 +68,17 @@ async function handleSubmit() {
     subtitle="Transform your environment, engage your users and optimise your operations. Email us, call us or visit our office."
   />
 
-  <section class="relative isolate px-6 py-16">
-    <AmbientBackground variant="left" />
+  <section class="relative isolate px-6 py-20">
     <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-5">
       <div v-reveal.left class="surface self-start p-6 md:p-8 lg:col-span-3">
+        <h2 class="mb-6 text-2xl font-bold">
+          Send us a <span class="text-gradient">message</span>
+        </h2>
+
         <!-- Success -->
         <div
           v-if="status === 'success'"
-          class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-6 text-emerald-100"
+          class="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-emerald-800"
           role="status"
         >
           <p class="font-semibold">Message sent. Thanks, {{ sentName }}!</p>
@@ -88,12 +91,12 @@ async function handleSubmit() {
         <!-- Form -->
         <form v-else class="space-y-5" @submit.prevent="handleSubmit">
           <div>
-            <label for="name" class="mb-1.5 block text-sm font-medium text-white/80">Name</label>
+            <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">Name</label>
             <input id="name" v-model="form.name" class="field" autocomplete="name" />
           </div>
 
           <div>
-            <label for="email" class="mb-1.5 block text-sm font-medium text-white/80">Email</label>
+            <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
             <input
               id="email"
               v-model="form.email"
@@ -101,13 +104,13 @@ async function handleSubmit() {
               class="field"
               autocomplete="email"
             />
-            <p v-if="form.email && !emailValid" class="mt-1 text-sm text-red-400">
+            <p v-if="form.email && !emailValid" class="mt-1 text-sm text-red-600">
               Please enter a valid email address.
             </p>
           </div>
 
           <div>
-            <label for="message" class="mb-1.5 block text-sm font-medium text-white/80">
+            <label for="message" class="mb-1.5 block text-sm font-medium text-slate-700">
               How can we help?
             </label>
             <textarea id="message" v-model="form.message" rows="5" class="field"></textarea>
@@ -115,7 +118,7 @@ async function handleSubmit() {
 
           <p
             v-if="status === 'error'"
-            class="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-red-200"
+            class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
             role="alert"
           >
             {{ errorMessage }}
@@ -128,49 +131,55 @@ async function handleSubmit() {
       </div>
 
       <div v-reveal.right="150" class="lg:col-span-2">
-        <h2 class="mb-6 text-2xl font-bold">What happens <span class="text-gradient">next</span></h2>
+        <h2 class="mb-6 text-2xl font-bold">
+          What happens <span class="text-gradient">next</span>
+        </h2>
         <ol class="space-y-5">
           <li v-for="(step, index) in processSteps" :key="step.title" class="flex gap-4">
             <span
-              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-red/50 bg-brand-red/10 font-display text-sm font-bold text-brand-orange"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-red font-display text-sm font-bold text-white"
             >
               {{ index + 1 }}
             </span>
             <div>
               <h3 class="font-bold">{{ step.title }}</h3>
-              <p class="text-sm text-white/60">{{ step.text }}</p>
+              <p class="text-sm text-slate-600">{{ step.text }}</p>
             </div>
           </li>
         </ol>
 
-        <address class="mt-8 space-y-3 border-t border-white/10 pt-6 text-white/70 not-italic">
-          <p class="font-semibold text-white">
+        <address class="mt-8 space-y-3 border-t border-slate-200 pt-6 text-slate-600 not-italic">
+          <p class="font-semibold text-ink">
             {{ company.name }}
-            <span class="text-sm font-normal text-white/60">({{ company.registrationNo }})</span>
+            <span class="text-sm font-normal text-slate-500">({{ company.registrationNo }})</span>
           </p>
           <p class="flex items-start gap-3">
-            <AppIcon name="pin" class="mt-0.5 shrink-0 text-xl text-brand-orange" />
+            <AppIcon name="pin" class="mt-0.5 shrink-0 text-xl text-brand-red" />
             {{ contact.address }}
           </p>
           <p class="flex items-center gap-3">
-            <AppIcon name="phone" class="shrink-0 text-xl text-brand-orange" />
-            <a :href="`tel:${contact.phoneHref}`" class="transition hover:text-white">
+            <AppIcon name="building" class="shrink-0 text-xl text-brand-red" />
+            Branches: {{ branches.join(', ') }}
+          </p>
+          <p class="flex items-center gap-3">
+            <AppIcon name="phone" class="shrink-0 text-xl text-brand-red" />
+            <a :href="`tel:${contact.phoneHref}`" class="transition hover:text-brand-red">
               {{ contact.phone }}
             </a>
           </p>
           <p class="flex items-center gap-3">
-            <AppIcon name="printer" class="shrink-0 text-xl text-brand-orange" />
+            <AppIcon name="printer" class="shrink-0 text-xl text-brand-red" />
             Fax: {{ contact.fax }}
           </p>
           <p class="flex items-center gap-3">
-            <AppIcon name="mail" class="shrink-0 text-xl text-brand-orange" />
-            <a :href="`mailto:${contact.email}`" class="transition hover:text-white">
+            <AppIcon name="mail" class="shrink-0 text-xl text-brand-red" />
+            <a :href="`mailto:${contact.email}`" class="transition hover:text-brand-red">
               {{ contact.email }}
             </a>
           </p>
           <p class="flex items-center gap-3">
-            <AppIcon name="globe" class="shrink-0 text-xl text-brand-orange" />
-            <a :href="`https://${contact.website}`" class="transition hover:text-white">
+            <AppIcon name="globe" class="shrink-0 text-xl text-brand-red" />
+            <a :href="`https://${contact.website}`" class="transition hover:text-brand-red">
               {{ contact.website }}
             </a>
           </p>

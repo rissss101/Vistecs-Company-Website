@@ -2,9 +2,12 @@
 import { RouterView } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import FooterBar from './components/FooterBar.vue'
+import AmbientBackground from './components/AmbientBackground.vue'
 </script>
 
 <template>
+  <!-- the soft warm glow behind every page -->
+  <AmbientBackground />
   <div class="flex min-h-screen flex-col">
     <NavBar />
     <main class="flex-1 overflow-x-clip">

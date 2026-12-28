@@ -1,13 +1,15 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import HighlightText from './HighlightText.vue'
 
-const props = defineProps({
+defineProps({
   title: { type: String, required: true },
   // Part of the title to color with the red-orange brand gradient
   highlight: String,
   subtitle: String,
+  // Small label above the title
+  eyebrow: String,
   // Primary button (hidden if no label is given)
   ctaLabel: String,
   ctaTo: { type: String, default: '/contact' },
@@ -16,71 +18,67 @@ const props = defineProps({
   secondaryTo: String,
   // Smaller version for inner pages
   compact: { type: Boolean, default: false },
-  // Background video, shared by every page (files live in /public/Video/)
-  videoMp4: { type: String, default: '/Video/hero.mp4' },
-  videoWebm: String,
-  // First frame of the video: shown while it loads, or instead of it
-  poster: { type: String, default: '/Video/hero-poster.jpg' },
 })
 
-// Only play the video for visitors who want motion and aren't on Data Saver
-const showVideo = ref(false)
+// Background photo: Sultan Abdul Samad Building, Kuala Lumpur.
+// Two sizes of the same crop (2048x1229); the browser picks the one that fits the screen.
+// To change the photo, replace both files and re-measure the numbers at the top of the <style>.
+const photo = {
+  src: '/images/sultan-abdul-samad.jpg',
+  srcset: '/images/sultan-abdul-samad-1200.jpg 1200w, /images/sultan-abdul-samad.jpg 2048w',
+  // Matches --photo-w below. Keep this in step with the preload in index.html.
+  sizes: '(max-width: 767px) 130vw, 100vw',
+}
+
+// The photo is placed against the subtitle, so the subtitle sits on the photo's own sky.
+// --below is how much of the text (buttons and so on) comes after the subtitle; the <style>
+// uses it to work out the bottom padding. Layout sizes are used (not on-screen positions),
+// so the reveal animations do not affect it.
+const copy = ref(null)
+const sub = ref(null)
+const below = ref(0)
+let observer
+function measure() {
+  const box = copy.value
+  if (!box) return
+  const end = sub.value ? sub.value.offsetTop + sub.value.offsetHeight : box.offsetHeight
+  below.value = Math.max(0, box.offsetHeight - end)
+}
 onMounted(() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const saveData = navigator.connection?.saveData === true
-  showVideo.value = !reduceMotion && !saveData && Boolean(props.videoMp4 || props.videoWebm)
+  measure()
+  observer = new ResizeObserver(measure)
+  observer.observe(copy.value)
 })
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <!-- The top padding leaves room for the NavBar, which floats over the video -->
+  <!-- The caption sits on blue sky: the title on a painted sky that continues the photo's sky
+       upwards, the subtitle on the photo's own sky, with the clock tower rising just below it.
+       The top padding leaves room for the NavBar; the bottom padding is set in <style>. -->
   <section
-    class="relative isolate overflow-hidden bg-ink px-6 text-center text-white"
+    class="hero relative isolate overflow-hidden px-6 text-center text-ink"
     :class="
-      compact
-        ? 'pt-[calc(var(--header-h)+5rem)] pb-20'
-        : 'flex min-h-[calc(85svh+var(--header-h))] items-center justify-center pt-[calc(var(--header-h)+6rem)] pb-24 md:pt-[calc(var(--header-h)+8rem)] md:pb-32'
+      compact ? 'hero-compact pt-[calc(var(--header-h)+3.5rem)]' : 'pt-[calc(var(--header-h)+4rem)]'
     "
+    :style="{ '--below': below + 'px' }"
   >
-    <!-- ===== Animated background ===== -->
-    <div class="absolute inset-0 -z-10" aria-hidden="true">
-      <!-- 1. Optional video (sits under everything else) -->
-      <video
-        v-if="showVideo"
-        class="absolute inset-0 h-full w-full object-cover opacity-50"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        disablepictureinpicture
-        :poster="poster"
-      >
-        <source v-if="videoWebm" :src="videoWebm" type="video/webm" />
-        <source v-if="videoMp4" :src="videoMp4" type="video/mp4" />
-      </video>
-      <!-- Still frame for reduced-motion and Data Saver visitors -->
+    <div class="sky-base absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky"></div>
       <img
-        v-else-if="poster"
-        :src="poster"
+        :src="photo.src"
+        :srcset="photo.srcset"
+        :sizes="photo.sizes"
+        width="2048"
+        height="1229"
         alt=""
-        class="absolute inset-0 h-full w-full object-cover opacity-50"
+        fetchpriority="high"
+        class="photo"
       />
-
-      <!-- 2. Drifting red glows (pure CSS, loops forever)     -->
-      <!-- <div class="blob blob-a"></div>
-      <div class="blob blob-b"></div>
-      <div class="blob blob-c"></div> -->
-
-      <!-- 3. Faint moving grid for a "technology" feel -->
-      <!-- <div class="grid-lines absolute inset-0"></div> -->
-
-      <!-- 4. Dark fade: keeps text readable and blends into the page below -->
-      <div class="absolute inset-0 bg-linear-to-b from-ink/50 via-transparent to-ink"></div>
     </div>
 
-    <!-- ===== Content ===== -->
-    <div class="mx-auto w-full max-w-5xl">
+    <div ref="copy" class="hero-copy relative mx-auto w-full max-w-5xl">
+      <p v-if="eyebrow" v-reveal.up class="eyebrow mb-4">{{ eyebrow }}</p>
       <h1
         v-reveal.up
         class="mx-auto max-w-3xl font-display font-bold tracking-tight"
@@ -89,7 +87,12 @@ onMounted(() => {
         <HighlightText :text="title" :highlight="highlight" />
       </h1>
 
-      <p v-if="subtitle" v-reveal.up="150" class="mx-auto mt-6 max-w-2xl text-lg text-white/70">
+      <p
+        v-if="subtitle"
+        ref="sub"
+        v-reveal.up="150"
+        class="mx-auto mt-6 max-w-2xl text-lg text-slate-800"
+      >
         {{ subtitle }}
       </p>
 
@@ -107,7 +110,7 @@ onMounted(() => {
       </div>
 
       <!-- Anything placed between <HeroSection> tags appears here -->
-      <div v-if="$slots.default" v-reveal.up="450" class="mt-12">
+      <div v-if="$slots.default" v-reveal.up="450" class="mt-4">
         <slot />
       </div>
     </div>
@@ -115,72 +118,122 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Soft red glows that slowly drift around. Radial gradients are cheap to render. */
-.blob {
+/*
+  How the background is built
+  ---------------------------
+  .photo  keeps its shape and is --photo-w wide (wider than the screen on phones, so the building
+          stays large); its height is --ratio x --photo-w. --show is how much of it, from the top,
+          is visible; the rest is hidden below the hero's bottom edge.
+          The clock-tower spire tip (the highest point near the text) is --spire of the way down.
+          The bottom padding is worked out so the spire always lands --gap below the subtitle
+          (the buttons and anything after them, --below high, sit over the building).
+  .sky    the sky continued above the photo, up to the top of the page. It is as wide as the photo
+          and starts from the photo's own top-edge colours (sampled left to right), turning to
+          a clear light blue (--sky-top) higher up. The photo's top edge feathers into it.
+*/
+.hero {
+  --ratio: 0.6001; /* photo height / width (1229 / 2048) */
+  --spire: 0.09; /* clock-tower spire tip, from the top of the photo */
+  --spire-x: 26.4%;
+  --gap: 1.5rem;
+  --photo-w: 130vw;
+  --show: 1;
+  --sky-top: #dce9f6;
+  padding-bottom: max(
+    1.5rem,
+    calc(var(--gap) + (var(--show) - var(--spire)) * var(--ratio) * var(--photo-w) - var(--below))
+  );
+}
+.hero-compact {
+  --gap: 3rem;
+  --show: 0.62;
+}
+@media (min-width: 768px) {
+  .hero {
+    --photo-w: 100vw;
+    --show: 0.93;
+  }
+  .hero-compact {
+    --show: 0.58;
+  }
+}
+
+.sky-base {
+  background: var(--sky-top);
+}
+.sky {
   position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.blob-a {
-  top: -14rem;
-  left: -10rem;
-  width: 46rem;
-  height: 46rem;
-  background: radial-gradient(circle, rgb(225 29 46 / 0.55), transparent 65%);
-  animation: drift-a 18s ease-in-out infinite alternate;
-}
-.blob-b {
-  right: -10rem;
-  bottom: -16rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle, rgb(255 90 30 / 0.35), transparent 65%);
-  animation: drift-b 22s ease-in-out infinite alternate;
-}
-.blob-c {
-  top: 30%;
-  left: 40%;
-  width: 28rem;
-  height: 28rem;
-  background: radial-gradient(circle, rgb(225 29 46 / 0.25), transparent 65%);
-  animation: drift-c 26s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate3d(22vw, 14vh, 0) scale(1.25);
-  }
-}
-@keyframes drift-b {
-  to {
-    transform: translate3d(-24vw, -12vh, 0) scale(1.2);
-  }
-}
-@keyframes drift-c {
-  to {
-    transform: translate3d(-16vw, 10vh, 0) scale(0.8);
-  }
+  top: 0;
+  /* reaches down behind the photo's feathered top edge, so the two blend without a seam */
+  bottom: calc((var(--show) - var(--spire)) * var(--ratio) * var(--photo-w));
+  left: 50%;
+  width: var(--photo-w);
+  translate: -50% 0;
+  /* the part of .sky hidden behind the photo's feathered top edge */
+  --sky-under: calc(var(--spire) * var(--ratio) * var(--photo-w));
+  --sky-blend: 9rem;
+  background:
+    /* light sky above, easing into the photo's colours over the last --sky-blend */
+    linear-gradient(
+      to top,
+      rgb(150 172 204 / 0) var(--sky-under),
+      rgb(156 182 214 / 0.45) calc(var(--sky-under) + var(--sky-blend) * 0.25),
+      rgb(182 205 232 / 0.8) calc(var(--sky-under) + var(--sky-blend) * 0.5),
+      rgb(208 225 243 / 0.96) calc(var(--sky-under) + var(--sky-blend) * 0.75),
+      var(--sky-top) calc(var(--sky-under) + var(--sky-blend))
+    ),
+    /* the photo's top-edge sky, sampled from left to right */
+    linear-gradient(
+        to right,
+        #6683a2,
+        #6a87a5 10%,
+        #7290ac 20%,
+        #97a9bc 35%,
+        #90a4bb 50%,
+        #7b97b5 60%,
+        #839bb9 70%,
+        #7893b5 80%,
+        #8a9dbb 90%,
+        #8a9dbb
+      );
 }
 
-/* Grid that fades out toward the edges and slowly scrolls */
-.grid-lines {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
-  animation: grid-pan 30s linear infinite;
+.photo {
+  position: absolute;
+  left: 50%;
+  bottom: calc((var(--show) - 1) * var(--ratio) * var(--photo-w));
+  width: var(--photo-w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  /* the photo's top edge feathers into the painted sky, ending just at the spire tip */
+  --spire-at: calc(var(--spire) * 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--spire-at));
+  /* a slow, gentle zoom keeps the background alive, like the original hero animation;
+     it grows from the spire tip, so the spire never moves towards the text */
+  transform-origin: var(--spire-x) var(--spire-at);
+  animation: drift 30s ease-in-out infinite alternate;
 }
-@keyframes grid-pan {
+@keyframes drift {
+  from {
+    scale: 1;
+  }
   to {
-    background-position: 56px 56px;
+    scale: 1.05;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .blob,
-  .grid-lines {
+  .photo {
     animation: none;
   }
+}
+
+/* on sky blue the brand red (#e11d2e) and its orange are too light, so the hero uses deeper
+   shades of them: for the small red label, and for the red-to-orange words in the title */
+.hero-copy .eyebrow {
+  color: #b20e29;
+}
+.hero-copy :deep(.text-gradient) {
+  background-image: linear-gradient(to right, #b20e29, #a8360b);
 }
 </style>

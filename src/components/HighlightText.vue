@@ -1,10 +1,11 @@
 <script setup>
 import { computed } from 'vue'
 
-// Prints text with one phrase coloured by the red-to-orange brand gradient
+// Prints text with one phrase styled differently (the brand gradient by default)
 const props = defineProps({
   text: { type: String, required: true },
   highlight: String,
+  markClass: { type: String, default: 'text-gradient' },
 })
 
 const parts = computed(() => {
@@ -19,6 +20,6 @@ const parts = computed(() => {
 </script>
 
 <template>
-  {{ parts.before }}<span v-if="parts.mark" class="text-gradient">{{ parts.mark }}</span
+  {{ parts.before }}<span v-if="parts.mark" :class="markClass">{{ parts.mark }}</span
   >{{ parts.after }}
 </template>

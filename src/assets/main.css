@@ -4,34 +4,35 @@
 @theme {
   --color-brand-red: #e11d2e;
   --color-brand-orange: #ff7a1a;
-  --color-ink: #0b0b0c;
-  --color-panel: #141416; /* card surface, one step above ink */
+  --color-ink: #0f172a; /* headings and body text (slate-900) */
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
 }
 
-/* ---------- Design language taken from the hero ----------
-   Dark ink canvas, red-to-orange light, Space Grotesk headings. */
+/* ---------- Light corporate theme ----------
+   White pages, slate text, red-to-orange brand accents,
+   and the Kuala Lumpur skyline as the signature image. */
 @layer base {
   :root {
     --header-h: 4.25rem; /* height of the fixed NavBar (h-17) */
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
-    background-color: var(--color-ink);
-    color: var(--color-white);
+    background-color: var(--color-white);
+    color: var(--color-ink);
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand-orange);
+    outline: 2px solid var(--color-brand-red);
     outline-offset: 3px;
   }
   ::selection {
@@ -41,37 +42,80 @@
 }
 
 @layer components {
-  /* The two button styles from the hero */
   .btn-primary,
-  .btn-secondary {
-    @apply inline-block rounded-lg px-8 py-3 text-center font-semibold text-white transition;
+  .btn-secondary,
+  .btn-light {
+    @apply inline-block rounded-lg px-8 py-3 text-center font-semibold transition;
   }
   .btn-primary {
-    @apply bg-brand-red shadow-lg shadow-brand-red/30 hover:-translate-y-0.5 hover:brightness-110;
+    @apply bg-brand-red text-white shadow-lg shadow-brand-red/25 hover:-translate-y-0.5 hover:brightness-110;
   }
   .btn-primary:disabled {
     @apply cursor-not-allowed opacity-50 hover:translate-y-0 hover:brightness-100;
   }
   .btn-secondary {
-    @apply border border-white/30 hover:border-white hover:bg-white/10;
+    @apply border border-slate-300 bg-white/70 text-slate-800 hover:border-slate-800 hover:bg-white;
+  }
+  /* for use on the red call-to-action band */
+  .btn-light {
+    @apply bg-white text-brand-red shadow-lg shadow-black/10 hover:-translate-y-0.5;
   }
 
-  /* Panel for cards, forms and lists. Opaque on purpose: the background
-     light passes behind it instead of showing through the text. */
+  /* White card for content blocks, forms and lists */
   .surface {
-    @apply rounded-xl border border-white/10 bg-panel;
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
   }
   .surface-hover {
-    @apply transition duration-300 hover:-translate-y-1 hover:border-brand-red/60 hover:shadow-xl hover:shadow-brand-red/20;
+    @apply transition duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:shadow-xl hover:shadow-brand-red/10;
   }
 
   .text-gradient {
     @apply bg-linear-to-r from-brand-red to-brand-orange bg-clip-text text-transparent;
   }
 
+  /* Small red label above a heading */
+  .eyebrow {
+    @apply font-display text-sm font-bold tracking-[0.2em] text-brand-red uppercase;
+  }
+
+  /* Icon in a soft red square */
+  .icon-badge {
+    @apply flex shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red;
+  }
+
+  /* On a photo under a dark fade (Services solutions, Home): quiet frosted glass with a fine
+     light border. Set --accent (a colour taken from the photo) on a parent for a faint hint
+     of it in the glass and the icon. */
+  .glass-item {
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: color-mix(in srgb, var(--accent, #94a3b8) 7%, rgb(255 255 255 / 0.06));
+    backdrop-filter: blur(10px);
+    transition:
+      border-color 0.3s,
+      background-color 0.3s;
+  }
+  .glass-item:hover {
+    border-color: rgb(255 255 255 / 0.22);
+    background: color-mix(in srgb, var(--accent, #94a3b8) 10%, rgb(255 255 255 / 0.1));
+  }
+  /* icon in a soft, muted shade of the photo's colour on a plain rounded square */
+  .glass-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--accent, #94a3b8) 40%, rgb(255 255 255 / 0.9));
+    background: rgb(255 255 255 / 0.08);
+  }
+
   /* Form inputs */
   .field {
-    @apply w-full rounded-lg border border-white/15 bg-white/5 p-3 text-white transition outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-red/40;
+    @apply w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 transition outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/20;
   }
 }
 
@@ -103,7 +147,7 @@
   transform: none;
 }
 
-/* ---------- Page transition (App.vue) and filter fade (ServicesView) ---------- */
+/* ---------- Page transition (App.vue) and fade ---------- */
 .page-enter-active,
 .page-leave-active {
   transition:
