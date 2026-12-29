@@ -197,7 +197,7 @@ export const faqs = [
   {
     question: 'Where are you located?',
     answer:
-      'Our headquarters is at Empire Tower in Subang Jaya, Selangor, with branches in Perak and Pahang. We provide onsite and remote IT support for offices in the Klang Valley.',
+      'Our headquarters is at Metropolitan Square in Petaling Jaya, Selangor, with branches in Perak and Pahang. We provide onsite and remote IT support for offices in the Klang Valley.',
   },
   {
     question: 'Can we choose a plan that fits our budget?',
@@ -216,6 +216,6 @@ export const faqs = [
   },
   {
     question: 'How do I get in touch?',
-    answer: `Email ${contact.email}, call ${contact.phone}, visit our office in Subang Jaya, or send a message through the contact page.`,
+    answer: `Email ${contact.email}, call ${contact.phone}, visit our office in Petaling Jaya, or send a message through the contact page.`,
   },
 ]

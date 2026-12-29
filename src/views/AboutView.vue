@@ -52,9 +52,10 @@ const documentCards = documents.map((doc) => ({
   <!-- Page header -->
   <HeroSection
     compact
-    title="About us"
-    highlight="us"
-    subtitle="Technology and consulting: professional IT support services for all industries."
+    long
+    title="Technology and consulting: professional IT support services for all industries."
+    highlight="all industries"
+    subtitle="Since 2020, Vistecs has given SMEs, Government, GLCs and private companies people-oriented, one-stop IT solutions."
   />
 
   <!-- Our story, corporate information and how we support you: three photo panels of the same

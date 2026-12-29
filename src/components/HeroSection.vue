@@ -18,6 +18,8 @@ defineProps({
   secondaryTo: String,
   // Smaller version for inner pages
   compact: { type: Boolean, default: false },
+  // The title is a full sentence: set it a little smaller and wider so it fits in two lines
+  long: { type: Boolean, default: false },
 })
 
 // Background photo: Sultan Abdul Samad Building, Kuala Lumpur.
@@ -81,8 +83,11 @@ onBeforeUnmount(() => observer?.disconnect())
       <p v-if="eyebrow" v-reveal.up class="eyebrow mb-4">{{ eyebrow }}</p>
       <h1
         v-reveal.up
-        class="mx-auto max-w-3xl font-display font-bold tracking-tight"
-        :class="compact ? 'text-4xl md:text-5xl' : 'text-4xl md:text-6xl'"
+        class="mx-auto font-display font-bold tracking-tight"
+        :class="[
+          long ? 'max-w-4xl text-3xl md:text-[2.6rem] md:leading-[1.15]' : 'max-w-3xl',
+          !long && (compact ? 'text-4xl md:text-5xl' : 'text-4xl md:text-6xl'),
+        ]"
       >
         <HighlightText :text="title" :highlight="highlight" />
       </h1>

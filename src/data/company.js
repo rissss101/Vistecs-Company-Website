@@ -2,7 +2,7 @@
 
 export const company = {
   name: 'Vistecs Sdn Bhd',
-  registrationNo: '1369860-T',
+  registrationNo: '202001013540(1369860-T)',
   incorporated: '9 June 2020',
   established: '2020',
   paidUpCapital: 'RM2 million',
@@ -11,7 +11,8 @@ export const company = {
 
 // Used by the footer, the About page and the Contact page
 export const contact = {
-  address: 'A-5-10, Empire Tower, Jalan SS16/1, 47500 Subang Jaya, Selangor',
+  address:
+    'E-3-02 East Wing, Metropolitan Square, Jalan PJU 8/1, Bandar Damansara Perdana, Petaling Jaya, Selangor',
   phone: '03 2391 9177',
   phoneHref: '+60323919177', // the same number in international form, for tel: links
   fax: '03 2391 9677',

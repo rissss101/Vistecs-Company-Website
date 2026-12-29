@@ -151,7 +151,7 @@ const branches = offices.filter((office) => office.type === 'Branch').map((offic
         <address class="mt-8 space-y-3 border-t border-slate-200 pt-6 text-slate-600 not-italic">
           <p class="font-semibold text-ink">
             {{ company.name }}
-            <span class="text-sm font-normal text-slate-500">({{ company.registrationNo }})</span>
+            <span class="text-sm font-normal text-slate-500">{{ company.registrationNo }}</span>
           </p>
           <p class="flex items-start gap-3">
             <AppIcon name="pin" class="mt-0.5 shrink-0 text-xl text-brand-red" />

@@ -27,9 +27,10 @@ function toggleFaq(index) {
   <!-- Page header -->
   <HeroSection
     compact
-    title="Our Services"
-    highlight="Services"
-    subtitle="Cost-effective solutions from experts in different fields, fitted to your situation."
+    long
+    title="Cost-effective solutions from experts in different fields, fitted to your situation."
+    highlight="fitted to your situation"
+    subtitle="From support and networks to cloud and security, our experts tailor each solution to your needs and budget."
   />
 
   <!-- IT support services: tall photo cards, as in "What we do" on the Home page -->

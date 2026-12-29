@@ -45,7 +45,9 @@ function backToTop() {
         <h2 class="mb-3 font-bold text-ink">Services</h2>
         <ul class="space-y-2 text-sm">
           <li v-for="name in serviceNames" :key="name">
-            <RouterLink to="/services" class="transition hover:text-brand-red">{{ name }}</RouterLink>
+            <RouterLink to="/services" class="transition hover:text-brand-red">{{
+              name
+            }}</RouterLink>
           </li>
         </ul>
       </div>
@@ -86,8 +88,8 @@ function backToTop() {
     <div class="border-t border-slate-200">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-sm">
         <p>
-          © {{ company.copyrightYears }} {{ company.name }} ({{ company.registrationNo }}). All
-          rights reserved.
+          © {{ company.copyrightYears }} {{ company.name }} {{ company.registrationNo }}. All rights
+          reserved.
         </p>
         <button type="button" class="shrink-0 transition hover:text-brand-red" @click="backToTop">
           Back to top ↑

@@ -159,7 +159,7 @@ import { services } from '../data/services'
   <CtaBand
     title="Ready to talk about your IT needs?"
     highlight="your IT needs?"
-    subtitle="Drop us an email, pick up the phone or visit our office in Subang Jaya."
+    subtitle="Drop us an email, pick up the phone or visit our office in Petaling Jaya."
     cta-label="Contact us"
   />
 </template>
