@@ -36,3 +36,8 @@ npm run dev
 ```sh
 npm run build
 ```
+
+### Contact form (PHP) and deployment
+
+The contact form posts to `public/api/contact.php` (PHP `mail()`, no password). To test it
+locally, run `npm run php` next to `npm run dev`. For hosting on cPanel, see [DEPLOY.md](DEPLOY.md).

@@ -5,10 +5,9 @@ import HeroSection from '../components/HeroSection.vue'
 import { company, contact, offices } from '../data/company'
 import { processSteps } from '../data/services'
 
-// Address of our Node.js backend (the company-backend folder)
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
-
-const form = reactive({ name: '', email: '', message: '' })
+// website: the hidden honeypot field. People never see it; bots that fill in every field do,
+// and the server then quietly drops their message.
+const form = reactive({ name: '', email: '', message: '', website: '' })
 
 // 'idle' | 'sending' | 'success' | 'error'
 const status = ref('idle')
@@ -27,13 +26,15 @@ async function handleSubmit() {
   errorMessage.value = ''
 
   try {
-    const response = await fetch(`${API_URL}/api/contact`, {
+    // public/api/contact.php, uploaded with the site, sends the email
+    const response = await fetch('/api/contact.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: form.name,
         email: form.email,
         message: form.message,
+        website: form.website,
       }),
     })
 
@@ -42,10 +43,11 @@ async function handleSubmit() {
       form.name = ''
       form.email = ''
       form.message = ''
+      form.website = ''
       status.value = 'success'
     } else {
       const data = await response.json().catch(() => ({}))
-      // Our backend sends { message, errors: { field: 'text' } }
+      // The server sends { message, errors: { field: 'text' } }
       const fieldErrors = data.errors ? Object.values(data.errors).join(' ') : ''
       errorMessage.value =
         fieldErrors || data.message || 'We could not send your message. Please try again.'
@@ -114,6 +116,20 @@ const branches = offices.filter((office) => office.type === 'Branch').map((offic
               How can we help?
             </label>
             <textarea id="message" v-model="form.message" rows="5" class="field"></textarea>
+          </div>
+
+          <!-- Honeypot: off screen and skipped by keyboard and screen readers, so only bots
+               fill it in -->
+          <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input
+              id="website"
+              v-model="form.website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
           </div>
 
           <p

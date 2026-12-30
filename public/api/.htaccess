@@ -1,0 +1,15 @@
+# Only contact.php (the contact form) may be opened from the web. Anything else in this
+# folder, such as this file, is blocked.
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "contact.php">
+    Require all granted
+  </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order deny,allow
+  Deny from all
+  <Files "contact.php">
+    Allow from all
+  </Files>
+</IfModule>

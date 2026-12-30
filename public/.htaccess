@@ -1,0 +1,36 @@
+# Apache settings for the Vistecs website (shared cPanel hosting).
+#
+# The site is a Vue app in "history" mode: /about, /services and /contact are not real files,
+# so Apache must hand them to index.html, and Vue then shows the right page.
+# Real files and folders (the built assets, images, PDFs and /api/contact.php) are served
+# as they are.
+
+# No folder listings
+Options -Indexes
+
+# Never serve hidden files such as this .htaccess (most hosts block them already)
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # A real file or folder: serve it as it is (this keeps /api/contact.php working)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # An /api/ address that does not exist: a real 404, not the website's home page
+  RewriteRule ^api/ - [R=404,L]
+
+  # Everything else is a page of the Vue app
+  RewriteRule ^ index.html [L]
+</IfModule>
